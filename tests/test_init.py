@@ -62,6 +62,7 @@ async def test_sensors(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     await setup(hass, entry)
 
     first = state(hass, "next_arrival")
+    assert first.entity_id == f"sensor.onebusaway_{STOP_ID.lower()}_next_arrival"
     assert first.state == "2026-01-01T12:05:00+00:00"
     assert first.attributes["arrival_type"] == "predicted"
     assert first.attributes["icon"] == "mdi:rss"

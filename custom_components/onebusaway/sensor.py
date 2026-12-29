@@ -16,8 +16,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import slugify
 
-from .const import ATTRIBUTION, DOMAIN
+from .const import ATTRIBUTION, CONF_STOP_ID, DOMAIN
 from .coordinator import Arrival, OneBusAwayConfigEntry, OneBusAwayCoordinator
 from .markdown import situations_to_markdown
 
@@ -157,6 +158,10 @@ class OneBusAwaySensor(CoordinatorEntity[OneBusAwayCoordinator], SensorEntity):
         self.entity_description = description
         unique_id = subentry.unique_id or subentry.subentry_id
         self._attr_unique_id = f"{unique_id}-{description.key}"
+        # Prefix every entity ID so one recorder glob can match them all.
+        self.entity_id = (
+            f"sensor.{DOMAIN}_{slugify(subentry.data[CONF_STOP_ID])}_{description.key}"
+        )
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, unique_id)},
             name=subentry.title,
