@@ -75,8 +75,8 @@ async def test_sensors(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     assert state(hass, "next_arrival_destination").state == "Lynnwood"
     alerts = state(hass, "situations")
     assert alerts.state == "1"
-    assert "**[Detour](https://example.com)**" in alerts.attributes["markdown_content"]
-    assert "  - Pine St" in alerts.attributes["markdown_content"]
+    assert "#### Detour" in alerts.attributes["markdown_content"]
+    assert "**Stops closed:**\n\n- Pine St" in alerts.attributes["markdown_content"]
     # 5 minutes away: poll every 60 seconds
     assert state(hass, "next_refresh").state == "2026-01-01T12:01:00+00:00"
 
