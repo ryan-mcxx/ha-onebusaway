@@ -23,6 +23,9 @@ from .markdown import situations_to_markdown
 
 PARALLEL_UPDATES = 0
 
+ARRIVAL_TYPE_ICONS = {"predicted": "mdi:rss", "scheduled": "mdi:timetable"}
+NO_ARRIVAL_ICON = "mdi:train-bus"
+
 
 @dataclass(frozen=True, kw_only=True)
 class OneBusAwaySensorDescription(SensorEntityDescription):
@@ -30,6 +33,7 @@ class OneBusAwaySensorDescription(SensorEntityDescription):
 
     value_fn: Callable[[OneBusAwayCoordinator], datetime | str | int | None]
     attributes_fn: Callable[[OneBusAwayCoordinator], dict[str, Any]] | None = None
+    icon_fn: Callable[[OneBusAwayCoordinator], str] | None = None
 
 
 def _arrival(coordinator: OneBusAwayCoordinator, index: int) -> Arrival | None:
@@ -48,6 +52,13 @@ def _arrival_attributes(
     return attributes
 
 
+def _arrival_icon(coordinator: OneBusAwayCoordinator, index: int) -> str:
+    # The icon is read even while unavailable, when there may be no data yet.
+    if coordinator.data and (arrival := _arrival(coordinator, index)):
+        return ARRIVAL_TYPE_ICONS[arrival.arrival_type]
+    return NO_ARRIVAL_ICON
+
+
 def _arrival_descriptions(
     prefix: str, index: int
 ) -> tuple[OneBusAwaySensorDescription, ...]:
@@ -61,6 +72,7 @@ def _arrival_descriptions(
             device_class=SensorDeviceClass.TIMESTAMP,
             value_fn=value("arrival_time"),
             attributes_fn=lambda c: _arrival_attributes(c, index),
+            icon_fn=lambda c: _arrival_icon(c, index),
         ),
         OneBusAwaySensorDescription(
             key=f"{prefix}_arrival_route",
@@ -157,6 +169,13 @@ class OneBusAwaySensor(CoordinatorEntity[OneBusAwayCoordinator], SensorEntity):
     def native_value(self) -> datetime | str | int | None:
         """Return the state of the sensor."""
         return self.entity_description.value_fn(self.coordinator)
+
+    @property
+    def icon(self) -> str | None:
+        """Return a data dependent icon, or None to use icons.json."""
+        if icon_fn := self.entity_description.icon_fn:
+            return icon_fn(self.coordinator)
+        return None
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:

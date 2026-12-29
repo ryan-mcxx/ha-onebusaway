@@ -64,6 +64,9 @@ async def test_sensors(hass: HomeAssistant, entry: MockConfigEntry) -> None:
     first = state(hass, "next_arrival")
     assert first.state == "2026-01-01T12:05:00+00:00"
     assert first.attributes["arrival_type"] == "predicted"
+    assert first.attributes["icon"] == "mdi:rss"
+    assert state(hass, "second_arrival").attributes["icon"] == "mdi:timetable"
+    assert state(hass, "third_arrival").attributes["icon"] == "mdi:train-bus"
     assert first.attributes["schedule_deviation_minutes"] == 1.0
     assert state(hass, "second_arrival").attributes["arrival_type"] == "scheduled"
     assert state(hass, "third_arrival").state == "unknown"
@@ -125,6 +128,7 @@ async def test_server_error_at_setup(
     await setup(hass, entry)
     assert entry.state is ConfigEntryState.LOADED
     assert state(hass, "next_arrival").state == "unavailable"
+    assert state(hass, "next_arrival").attributes["icon"] == "mdi:train-bus"
 
 
 @respx.mock

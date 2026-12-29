@@ -1,26 +1,17 @@
 {
   "entity": {
     "sensor": {
-      "next_arrival": {
-        "default": "mdi:bus-clock"
-      },
       "next_arrival_route": {
         "default": "mdi:routes"
       },
       "next_arrival_destination": {
         "default": "mdi:map-marker"
       },
-      "second_arrival": {
-        "default": "mdi:bus-clock"
-      },
       "second_arrival_route": {
         "default": "mdi:routes"
       },
       "second_arrival_destination": {
         "default": "mdi:map-marker"
-      },
-      "third_arrival": {
-        "default": "mdi:bus-clock"
       },
       "third_arrival_route": {
         "default": "mdi:routes"

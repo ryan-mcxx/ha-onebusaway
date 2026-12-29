@@ -29,6 +29,9 @@ Each stop provides the next, second and third arrival (time, route and destinati
 `vehicle_latitude` and `vehicle_longitude` attributes. An attribute is empty when the server does not
 report it.
 
+Arrival time icons show the data source: a signal icon for real-time predictions and a timetable for
+scheduled times.
+
 Polling runs every 5 minutes, speeding up to every 30 seconds as the next arrival approaches.
 
 ## Dashboard example
