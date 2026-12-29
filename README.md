@@ -76,15 +76,6 @@ cards:
         show_state: true
         show_icon: true
         entity: sensor.onebusaway_40_55778_next_refresh
-  - type: markdown
-    content: >-
-      {{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content')
-      }}
-    text_only: true
-    visibility:
-      - condition: numeric_state
-        entity: sensor.onebusaway_40_55778_situations
-        above: 0
   - type: tile
     entity: sensor.onebusaway_40_55778_next_arrival
     name: No Upcoming Arrivals
@@ -140,6 +131,15 @@ cards:
       - condition: state
         entity: sensor.onebusaway_40_55778_next_arrival
         state_not: unknown
+  - type: markdown
+    content: >-
+      {{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content')
+      }}
+    text_only: true
+    visibility:
+      - condition: numeric_state
+        entity: sensor.onebusaway_40_55778_situations
+        above: 0
 ```
 
 ## Removal
