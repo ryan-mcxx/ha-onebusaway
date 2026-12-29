@@ -60,13 +60,10 @@ is filled in automatically. For more stops, repeat every card after the first he
 ```yaml
 type: grid
 cards:
-  - type: heading
-    icon: mdi:bus-multiple
-    heading: Bus Status
-    heading_style: title
   - type: markdown
     content: >-
-      ### <ha-icon icon="mdi:bus-clock"></ha-icon> {{ device_name('sensor.onebusaway_40_55778_next_arrival') }}
+      #### <ha-icon icon="mdi:bus-clock"></ha-icon> {{
+      device_name('sensor.onebusaway_40_55778_next_arrival') }}
     text_only: true
     grid_options:
       columns: 8
@@ -79,6 +76,15 @@ cards:
         show_state: true
         show_icon: true
         entity: sensor.onebusaway_40_55778_next_refresh
+  - type: markdown
+    content: >-
+      {{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content')
+      }}
+    text_only: true
+    visibility:
+      - condition: numeric_state
+        entity: sensor.onebusaway_40_55778_situations
+        above: 0
   - type: tile
     entity: sensor.onebusaway_40_55778_next_arrival
     name: No Upcoming Arrivals
@@ -134,13 +140,6 @@ cards:
       - condition: state
         entity: sensor.onebusaway_40_55778_next_arrival
         state_not: unknown
-  - type: markdown
-    content: "{{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content') }}"
-    text_only: true
-    visibility:
-      - condition: numeric_state
-        entity: sensor.onebusaway_40_55778_situations
-        above: 0
 ```
 
 ## Removal
