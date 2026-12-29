@@ -1,0 +1,4 @@
+colorlog
+homeassistant
+onebusaway==1.31.0
+ruff

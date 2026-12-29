@@ -1,0 +1,110 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Service is already configured",
+      "reauth_successful": "Re-authentication was successful"
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Request rejected. Check the API key, or wait a minute and try again.",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "user": {
+        "description": "Connect to a OneBusAway server. You add stops afterwards.",
+        "data": {
+          "url": "Server URL",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "url": "Address of your regional OneBusAway API server.",
+          "api_key": "Key issued by your transit agency."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "A new key from your transit agency."
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "stop": {
+      "entry_type": "Stop",
+      "initiate_flow": {
+        "user": "Add stop"
+      },
+      "abort": {
+        "already_configured": "Stop is already configured"
+      },
+      "error": {
+        "cannot_connect": "Failed to connect",
+        "invalid_auth": "Request rejected. Check the API key, or wait a minute and try again.",
+        "unknown": "Unexpected error",
+        "invalid_stop": "Stop not found. Check the stop ID."
+      },
+      "step": {
+        "user": {
+          "title": "Add stop",
+          "data": {
+            "stop_id": "Stop ID"
+          },
+          "data_description": {
+            "stop_id": "For example 40_55778. Find it in the address bar of your region's OneBusAway map."
+          }
+        },
+        "routes": {
+          "title": "Select routes",
+          "description": "Choose which routes to track at {stop}.",
+          "data": {
+            "routes": "Routes"
+          },
+          "data_description": {
+            "routes": "Leave empty to track every route."
+          }
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_arrival": {
+        "name": "Next arrival"
+      },
+      "next_arrival_route": {
+        "name": "Next arrival route"
+      },
+      "next_arrival_destination": {
+        "name": "Next arrival destination"
+      },
+      "second_arrival": {
+        "name": "Second arrival"
+      },
+      "second_arrival_route": {
+        "name": "Second arrival route"
+      },
+      "second_arrival_destination": {
+        "name": "Second arrival destination"
+      },
+      "third_arrival": {
+        "name": "Third arrival"
+      },
+      "third_arrival_route": {
+        "name": "Third arrival route"
+      },
+      "third_arrival_destination": {
+        "name": "Third arrival destination"
+      },
+      "situations": {
+        "name": "Situations"
+      },
+      "next_refresh": {
+        "name": "Next refresh"
+      }
+    }
+  }
+}

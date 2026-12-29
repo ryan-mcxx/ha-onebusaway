@@ -1,0 +1,5 @@
+pytest-homeassistant-custom-component
+pytest-cov
+onebusaway==1.31.0
+respx
+pytest-timeout
