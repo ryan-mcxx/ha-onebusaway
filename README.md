@@ -54,8 +54,8 @@ It needs two custom cards from HACS. Install both, then reload your browser:
 - [multiple-entity-row](https://my.home-assistant.io/redirect/hacs_repository/?owner=benct&repository=lovelace-multiple-entity-row&category=plugin)
 
 To use it, edit your dashboard, add a section, open the section's editor, switch to YAML and paste.
-Entity IDs are `sensor.onebusaway_<stop ID>_<sensor>`, so replace `40_55778` with your stop ID and change the `Westlake N`
-heading. For more stops, repeat everything from the second heading down.
+Entity IDs are `sensor.onebusaway_<stop ID>_<sensor>`, so replace `40_55778` with your stop ID. The stop name
+is filled in automatically. For more stops, repeat every card after the first heading.
 
 ```yaml
 type: grid
@@ -64,22 +64,21 @@ cards:
     icon: mdi:bus-multiple
     heading: Bus Status
     heading_style: title
+  - type: markdown
+    content: >-
+      ### <ha-icon icon="mdi:bus-clock"></ha-icon> {{ device_name('sensor.onebusaway_40_55778_next_arrival') }}
+    text_only: true
+    grid_options:
+      columns: 8
   - type: heading
-    icon: mdi:bus-clock
-    heading: Westlake N
     heading_style: subtitle
+    grid_options:
+      columns: 4
     badges:
       - type: entity
         show_state: true
         show_icon: true
         entity: sensor.onebusaway_40_55778_next_refresh
-  - type: markdown
-    content: "{{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content') }}"
-    text_only: true
-    visibility:
-      - condition: numeric_state
-        entity: sensor.onebusaway_40_55778_situations
-        above: 0
   - type: tile
     entity: sensor.onebusaway_40_55778_next_arrival
     name: No Upcoming Arrivals
@@ -135,6 +134,13 @@ cards:
       - condition: state
         entity: sensor.onebusaway_40_55778_next_arrival
         state_not: unknown
+  - type: markdown
+    content: "{{ state_attr('sensor.onebusaway_40_55778_situations', 'markdown_content') }}"
+    text_only: true
+    visibility:
+      - condition: numeric_state
+        entity: sensor.onebusaway_40_55778_situations
+        above: 0
 ```
 
 ## Removal
